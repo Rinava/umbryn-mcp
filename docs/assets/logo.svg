@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Umbryn">
+  <title>Umbryn</title>
+  <defs>
+    <filter id="ground" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="4" seed="4" result="fibre"/>
+      <feDiffuseLighting in="fibre" surfaceScale="0.8" diffuseConstant="1" lighting-color="#fff" result="lit">
+        <feDistantLight azimuth="225" elevation="55"/>
+      </feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="lit" operator="arithmetic" k1="0" k2="1" k3="0.24" k4="-0.1966" result="grained"/>
+    </filter>
+    <filter id="sheet" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="4" seed="11" result="fibre"/>
+      <feDiffuseLighting in="fibre" surfaceScale="0.8" diffuseConstant="1" lighting-color="#fff" result="lit">
+        <feDistantLight azimuth="225" elevation="55"/>
+      </feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="lit" operator="arithmetic" k1="0" k2="1" k3="0.3" k4="-0.2457" result="grained"/>
+      <feComposite in="grained" in2="SourceAlpha" operator="in" result="paper"/>
+      <feOffset in="SourceAlpha" dx="1.4" dy="1.4" result="shifted"/>
+      <feComposite in="SourceAlpha" in2="shifted" operator="out" result="edge"/>
+      <feFlood flood-color="#fff" flood-opacity="0.2"/>
+      <feComposite in2="edge" operator="in" result="edgeLight"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2"/>
+      <feOffset dx="1" dy="1.6"/>
+      <feComponentTransfer result="contact"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+      <feOffset dx="4" dy="8"/>
+      <feComponentTransfer result="cast"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="cast"/><feMergeNode in="contact"/><feMergeNode in="paper"/><feMergeNode in="edgeLight"/>
+      </feMerge>
+    </filter>
+    <clipPath id="tile"><rect width="512" height="512" rx="104"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" filter="url(#ground)" fill="#121c28"/>
+    <g filter="url(#sheet)"><circle cx="230" cy="268" r="150" fill="#f6e9d7"/></g>
+    <g filter="url(#sheet)"><circle cx="282" cy="244" r="150" fill="#0a121b"/></g>
+  </g>
+</svg>

@@ -1,5 +1,7 @@
 <!-- mcp-name: io.github.Rinava/umbryn-mcp -->
 
+<img src="https://raw.githubusercontent.com/Rinava/umbryn-mcp/main/docs/assets/logo.svg" alt="" width="96" height="96" align="right">
+
 # umbryn-mcp
 
 **An MCP server that redacts PII/PHI from text before it ever reaches an LLM — self-hosted, fail-closed, and HIPAA-aware.**
