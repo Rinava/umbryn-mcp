@@ -6,6 +6,13 @@
     "url": "https://github.com/Rinava/umbryn-mcp",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Rinava/umbryn-mcp/main/docs/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "version": "0.2.0",
   "packages": [
     {
