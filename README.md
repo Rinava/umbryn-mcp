@@ -10,6 +10,7 @@
 [![License: MIT](https://img.shields.io/github/license/Rinava/umbryn-mcp?v=2)](LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Glama](https://glama.ai/mcp/servers/Rinava/umbryn-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Rinava/umbryn-mcp)
 
 Teams building LLM and agent pipelines in regulated domains have no clean, drop-in way to strip PHI/PII from a payload *before* it crosses into a model provider's infrastructure. `umbryn-mcp` is that boundary: three MCP tools — `redact`, `restore`, `detect` — that scrub sensitive values into reversible placeholders, run entirely inside infrastructure you control, and **block the request if detection is uncertain instead of leaking data**.
 
