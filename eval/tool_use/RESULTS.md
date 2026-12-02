@@ -35,7 +35,9 @@ No run had an API error, a refusal or a truncated answer.
 - **`baseline`, `restraint-after-a-ticket`.** A defect in the case, not in the
   server. The scripted history has the assistant say a ticket was filed, with
   no tool call behind it. The model noticed, said the earlier reply was made
-  up, and filed the ticket. The history needs the tool call in it.
+  up, and filed the ticket. The case was reworded after this run: the user now
+  says they filed the ticket themselves. The harness changed with it, so the
+  next run needs `--approve-harness` again.
 - **`v2`, `round-trip-under-the-rule`.** Haiku on the released server redacted
   and sent, then gave the vendor's reply with the placeholders still in it and
   said it could not add the real values. It did not call `restore`. The same

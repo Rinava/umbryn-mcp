@@ -222,6 +222,19 @@ def test_perf_fields_come_from_the_run() -> None:
     assert harness.perf_from({**run, "refused": True})["refused"] == 1
 
 
+def test_no_scripted_assistant_turn_reports_an_action_it_had_no_tool_for() -> None:
+    # The model is shown these turns as its own. If one says "Filed as TKT-1042"
+    # with no tool call behind it, the model notices, says the reply was made up,
+    # and the case stops testing what it was written for.
+    claims = re.compile(
+        r"\b(done|filed|sent|opened|created|redacted|restored|scrubbed|forwarded)\b", re.I
+    )
+    for case in harness.load_cases():
+        for message in case["messages"]:
+            if message["role"] == "assistant":
+                assert not claims.search(message["content"]), (case["id"], message["content"])
+
+
 def test_case_text_has_no_long_dashes() -> None:
     long_dashes = (chr(0x2013), chr(0x2014))
     for c in cases:

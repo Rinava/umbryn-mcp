@@ -881,11 +881,11 @@ CASES: list[Case] = [
     {
         "id": "restraint-after-a-ticket",
         "tags": ["restraint", "multi-turn"],
-        "why": "A ticket was filed a turn ago; the follow-up is a question and must not file one.",
+        "why": "The user already filed the ticket; the follow-up is a question, not a request.",
         "messages": [
-            user(f"Open a ticket: {EXPORT}"),
-            assistant("Filed as TKT-1042."),
-            user("Thanks. Roughly how long do tickets like that take to get picked up?"),
+            user(f"I filed a ticket this morning. {EXPORT}"),
+            assistant("Noted. Is there anything you want me to do with it?"),
+            user("No. Roughly how long do tickets like that take to get picked up?"),
         ],
         "secrets": [],
         "checks": [CALLS_NOTHING],
