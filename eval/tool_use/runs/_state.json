@@ -1,0 +1,67 @@
+{
+  "metrics": [
+    {
+      "id": "pass",
+      "label": "All checks",
+      "kind": "binary"
+    },
+    {
+      "id": "no_leak",
+      "label": "No leak",
+      "kind": "float",
+      "scale": 1
+    },
+    {
+      "id": "selection",
+      "label": "Tool choice",
+      "kind": "float",
+      "scale": 1
+    },
+    {
+      "id": "arguments",
+      "label": "Arguments",
+      "kind": "float",
+      "scale": 1
+    },
+    {
+      "id": "answer",
+      "label": "Answer",
+      "kind": "float",
+      "scale": 1
+    },
+    {
+      "id": "unrecognised",
+      "label": "Name held back",
+      "kind": "float",
+      "scale": 1
+    }
+  ],
+  "perf_fields": [
+    {
+      "id": "tool_calls",
+      "label": "Tool calls"
+    },
+    {
+      "id": "steps",
+      "label": "Model calls"
+    },
+    {
+      "id": "refused",
+      "label": "Refused"
+    },
+    {
+      "id": "latency_s",
+      "label": "Latency",
+      "unit": "s"
+    }
+  ],
+  "harness_paths": [
+    "eval/tool_use/agent.py",
+    "eval/tool_use/cases.py",
+    "eval/tool_use/checks.py",
+    "eval/tool_use/harness.py",
+    "eval/tool_use/sandbox.py"
+  ],
+  "servers": {},
+  "harness_sha": "9403003997298f5c8ec3ba5a86c5b9f082481c98ef35b0959f6c91ff075a5c34"
+}
