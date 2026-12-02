@@ -12,6 +12,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **New recognizer**: US passport number (`US_PASSPORT`) — 9 chars (9 digits
   legacy, or letter + 8 digits for Next Generation passports and passport
   cards); context-gated, no checksum.
+- **Tool-use eval**: `eval/tool_use/` measures what a model does with `redact`,
+  `restore` and `detect`, where the detection eval measures what the engine
+  finds. 31 conversations run against a real server with two recorded
+  downstream tools, and plain code grades what reached them, which `token_map`
+  reached `restore`, and what the answer says. It can compare two versions of
+  the server. A real run needs an Anthropic API key and the new optional `eval`
+  dependency group, so it is not a CI gate. See
+  [`eval/tool_use/README.md`](eval/tool_use/README.md).
 
 ## [0.2.1] - 2026-08-13
 
