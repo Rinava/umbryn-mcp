@@ -32,6 +32,12 @@ models/
 # MCP registry publisher CLI (downloaded binary, never vendored)
 mcp-publisher
 
+# Tool-use eval output. results.jsonl and errors.jsonl are kept; these are not.
+eval/tool_use/runs/*/traces/
+eval/tool_use/runs/*/progress.txt
+eval/tool_use/runs/report.html
+eval/tool_use/runs/trajectory/
+
 # Editors / OS
 .idea/
 .vscode/

@@ -62,6 +62,11 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.11",
 ]
+# For running the model-in-the-loop tool-use eval (eval/tool_use) against the
+# Claude API. Not part of dev: the eval's own tests use scripted models.
+eval = [
+    "anthropic>=2.16",
+]
 
 [project.scripts]
 umbryn-mcp = "umbryn_mcp.server:main"
